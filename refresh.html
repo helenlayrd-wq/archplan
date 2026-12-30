@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArchPlan v1</title>
+<style>body{font:16px system-ui;text-align:center;margin:32vh auto;color:#111}a{color:inherit}</style>
+<h1>ArchPlan v1</h1>
+<a href="./index.html">Открыть приложение</a>
+<script>
+  // Earlier workers never intercepted this path. The new app clears their caches.
+  async function refresh() {
+    const scope = new URL("./", location.href).href;
+    const reg = await navigator.serviceWorker?.getRegistration(scope);
+    if (reg?.scope === scope && reg.active?.scriptURL === scope + "sw.js")
+      await reg.unregister();
+  }
+  refresh().finally(() => location.replace("./index.html"));
+</script>
+</html>
